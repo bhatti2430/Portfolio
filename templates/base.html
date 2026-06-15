@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Muhammad Awais &mdash; Web Developer & AI Engineer{% endblock %}</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet" />
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <!-- Three.js -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+            }
+        }
+    </script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+
+<body>
+
+    <!-- ========== BACKGROUND GRID OVERLAY ========== -->
+    <div class="bg-grid"></div>
+
+    <!-- ========== GLOWING ORB PLANET ========== -->
+    <div class="glowing-orb"></div>
+    <div class="glowing-orb orb-secondary"></div>
+
+    <!-- ========== WAVE CANVAS ========== -->
+    <canvas id="waveCanvas"></canvas>
+
+    <!-- ========== PARTICLE CANVAS ========== -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- ========== CURSOR GLOW ========== -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- ========== SPLASH OVERLAY (hides flash messages on splash) ========== -->
+    <div class="splash-overlay"></div>
+
+    <!-- ========== NAVIGATION (hidden on splash page) ========== -->
+    <nav class="navbar navbar-hidden" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">
+                MA
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About Us</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#projects" class="nav-link">Project</a></li>
+                <li><a href="#certifications" class="nav-link">Certificates</a></li>
+                <li><a href="#technology" class="nav-link">Technology</a></li>
+                <li><a href="#dashboard" class="nav-link">Dashboard</a></li>
+                <li><a href="#contact" class="nav-link">Contact Us</a></li>
+            </ul>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ========== FLASH MESSAGES ========== -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="flash-container">
+        {% for category, message in messages %}
+        <div class="flash flash-{{ category }}">
+            <span>{{ message }}</span>
+            <button class="flash-close" onclick="this.parentElement.remove()">&times;</button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <p>&copy; {{ now.year }} Muhammad Awais. Built with <i class="fas fa-heart" style="color: #FF6B6B;"></i> &
+                Flask.</p>
+            <div class="footer-social">
+                <a href="{{ about.social.github if about else '#' }}" target="_blank" aria-label="GitHub"><i
+                        class="fab fa-github"></i></a>
+                <a href="{{ about.social.linkedin if about else '#' }}" target="_blank" aria-label="LinkedIn"><i
+                        class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Splash 3D Scene (ES Module) -->
+    <script type="module" src="{{ url_for('static', filename='js/splash3d.js') }}"></script>
+
+    <!-- Wave Background Animation -->
+    <script src="{{ url_for('static', filename='js/waves.js') }}"></script>
+
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>

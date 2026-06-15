@@ -1,0 +1,489 @@
+{% extends "base.html" %}
+{% block title %}Muhammad Awais &mdash; Web Developer & AI Engineer{% endblock %}
+
+{% block content %}
+
+<!-- ======================================================================== -->
+<!-- SPLASH LANDING PAGE                                                      -->
+<!-- ======================================================================== -->
+<section class="splash-section" id="splash">
+    <div id="three-canvas"></div>
+    <div class="splash-content">
+        <div class="splash-badge reveal">PORTFOLIO</div>
+        <h1 class="splash-title reveal">MUHAMMAD <span class="gradient-text">AWAIS</span></h1>
+        <p class="splash-subtitle reveal">Web Developer & AI Engineer</p>
+        <a href="#home" class="splash-btn reveal" id="visitPortfolioBtn">
+            <span>Visit Portfolio</span>
+            <i class="fas fa-arrow-right"></i>
+        </a>
+    </div>
+</section>
+
+<!-- ======================================================================== -->
+<!-- SECTION 1: HOME (HERO)                                                   -->
+<!-- ======================================================================== -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="hero-text">
+            <div class="hero-badge reveal">
+                <span class="dot"></span>
+                Available for freelance & remote projects
+            </div>
+            <p class="hero-greeting reveal">Hello, I'm</p>
+            <h1 class="hero-name reveal">
+                <span class="gradient-text">{{ about.name }}</span>
+            </h1>
+            <h2 class="hero-tagline reveal">
+                <span id="typingText" data-words='{{ about.typing_words | tojson }}'></span>
+                <span class="typing-cursor"></span>
+            </h2>
+            <p class="hero-brief reveal">
+                {{ about.bio[0] }}
+            </p>
+            <div class="hero-actions reveal">
+                <a href="#projects" class="btn btn-primary">
+                    <i class="fas fa-code"></i> View My Work
+                </a>
+                <a href="#contact" class="btn btn-outline">
+                    <i class="fas fa-envelope"></i> Get In Touch
+                </a>
+            </div>
+            <div class="hero-social reveal">
+                <a href="{{ about.social.github }}" target="_blank" aria-label="GitHub"><i
+                        class="fab fa-github"></i></a>
+                <a href="{{ about.social.linkedin }}" target="_blank" aria-label="LinkedIn"><i
+                        class="fab fa-linkedin-in"></i></a>
+                <a href="{{ about.social.twitter }}" target="_blank" aria-label="Twitter"><i
+                        class="fab fa-twitter"></i></a>
+                <a href="{{ about.social.youtube }}" target="_blank" aria-label="YouTube"><i
+                        class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+        <div class="hero-image reveal-right">
+            <div class="hero-image-wrapper">
+                <img src="{{ about.photo }}" alt="{{ about.name }}" />
+                <div class="hero-image-glow"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ======================================================================== -->
+<!-- SECTION 2: ABOUT US                                                      -->
+<!-- ======================================================================== -->
+<section class="section about-page" id="about">
+    <div class="container">
+
+        <div class="section-header reveal">
+            <span class="section-tag">About Us</span>
+            <h2>Who <span class="highlight">I Am</span></h2>
+            <p class="section-subtitle">A passionate Web Developer, SEO Expert & AI Engineer crafting intelligent
+                digital experiences.</p>
+        </div>
+
+        <div class="about-layout">
+            <!-- Left: Sticky Image Section -->
+            <div class="about-image-section reveal-left">
+                <div class="about-image-wrapper">
+                    <img src="{{ about.photo }}" alt="{{ about.name }}" />
+                </div>
+                <div class="about-image-actions">
+                    <a href="{{ about.resume_url }}" class="btn btn-primary btn-sm" target="_blank">
+                        <i class="fas fa-file-alt"></i> Download Resume
+                    </a>
+                    <a href="#contact" class="btn btn-secondary btn-sm">
+                        <i class="fas fa-paper-plane"></i> Hire Me
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right: Bio & Details -->
+            <div class="about-text-content reveal-right">
+                <h3>{{ about.name }}</h3>
+                <p class="role">{{ about.tagline }}</p>
+                {% for paragraph in about.bio %}
+                <p>{{ paragraph }}</p>
+                {% endfor %}
+
+                <div class="about-details">
+                    <div class="detail-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>{{ about.location }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>{{ about.email }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-phone"></i>
+                        <span>{{ about.phone }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-briefcase"></i>
+                        <span>{{ about.availability }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== CERTIFICATIONS ===== -->
+        <div class="certifications-section reveal" id="certifications">
+            <h3><span class="highlight">Certifications</span></h3>
+            <div class="certifications-grid">
+                {% for cert in certifications %}
+                <div class="cert-card reveal-scale">
+                    <div class="cert-icon"><i class="{{ cert.icon }}"></i></div>
+                    <div class="cert-info">
+                        <h4>{{ cert.title }}</h4>
+                        <span>{{ cert.issuer }}</span>
+                    </div>
+                    <span class="cert-year">{{ cert.year }}</span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- ===== TESTIMONIALS ===== -->
+        <div class="testimonials-section reveal">
+            <h3>What <span class="highlight">Clients</span> Say</h3>
+            <div class="testimonials-grid">
+                {% for t in testimonials %}
+                <div class="testimonial-card reveal-scale">
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">&ldquo;{{ t.text }}&rdquo;</p>
+                    <div class="testimonial-author">
+                        <img src="{{ t.avatar }}" alt="{{ t.author }}" />
+                        <div>
+                            <h4>{{ t.author }}</h4>
+                            <span>{{ t.role }}</span>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ======================================================================== -->
+<!-- SECTION 3: SKILLS                                                        -->
+<!-- ======================================================================== -->
+<section class="section skills-section" id="skills">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-tag">Expertise</span>
+            <h2>Skills & <span class="highlight">Proficiencies</span></h2>
+            <p class="section-subtitle">Core competencies that drive results across web development, SEO, and AI
+                engineering.</p>
+        </div>
+        <div class="skills-grid">
+            {% for skill in about.skills %}
+            <div class="skill-card reveal">
+                <div class="skill-info">
+                    <div class="skill-icon"><i class="{{ skill.icon }}"></i></div>
+                    <span class="skill-name">{{ skill.name }}</span>
+                    <span class="skill-level-text">{{ skill.level }}%</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-fill" data-width="{{ skill.level }}%"></div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ======================================================================== -->
+<!-- SECTION 4: PROJECT                                                       -->
+<!-- ======================================================================== -->
+<section class="section projects-section" id="projects">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-tag">Portfolio</span>
+            <h2>My <span class="highlight">Projects</span></h2>
+            <p class="section-subtitle">A collection of web, AI, and SEO-focused projects built with precision and
+                passion.</p>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="project-filters reveal">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="ai">AI / ML</button>
+            <button class="filter-btn" data-filter="fullstack">Full-Stack</button>
+        </div>
+
+        <!-- Project Grid -->
+        <div class="projects-grid">
+            {% for project in projects %}
+            <div class="project-card" data-category="{{ project.category }}">
+                <div class="project-image">
+                    <img src="{{ project.image }}" alt="{{ project.title }}" loading="lazy" />
+                    <div class="project-overlay">
+                        <a href="{{ project.github }}" class="btn btn-sm" target="_blank"><i class="fab fa-github"></i>
+                            Code</a>
+                        <a href="{{ project.live }}" class="btn btn-sm" target="_blank"><i
+                                class="fas fa-external-link-alt"></i> Live</a>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <span class="project-category">{{ project.category }}</span>
+                    <h3>{{ project.title }}</h3>
+                    <p class="project-tech">{{ project.tech }}</p>
+                    <p>{{ project.description }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ======================================================================== -->
+<!-- SECTION 5: TECHNOLOGY                                                    -->
+<!-- ======================================================================== -->
+<section class="section technology-section" id="technology">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-tag">Tech Stack</span>
+            <h2>Technologies <span class="highlight">& Tools</span></h2>
+            <p class="section-subtitle">The modern tools and frameworks I use to build world-class digital solutions.
+            </p>
+        </div>
+
+        <div class="tech-grid">
+            {% for tech in technologies %}
+            <div class="tech-card reveal-scale">
+                <div class="tech-icon-wrapper" style="--tech-color: {{ tech.color }};">
+                    <i class="{{ tech.icon }}"></i>
+                </div>
+                <span class="tech-name">{{ tech.name }}</span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ======================================================================== -->
+<!-- SECTION 6: DASHBOARD (Stats & Metrics)                                   -->
+<!-- ======================================================================== -->
+<section class="section dashboard-section" id="dashboard">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-tag">Dashboard</span>
+            <h2>Performance <span class="highlight">Metrics</span></h2>
+            <p class="section-subtitle">Key numbers that reflect my journey, impact, and growth in the tech industry.
+            </p>
+        </div>
+
+        <div class="stats-grid dashboard-stats">
+            <div class="stat-card reveal-scale dashboard-stat-card">
+                <div class="stat-icon"><i class="fas fa-briefcase"></i></div>
+                <div class="stat-number" data-target="{{ about.stats.years_experience }}" data-suffix="+">0</div>
+                <div class="stat-label">Years Experience</div>
+            </div>
+            <div class="stat-card reveal-scale dashboard-stat-card">
+                <div class="stat-icon"><i class="fas fa-rocket"></i></div>
+                <div class="stat-number" data-target="{{ about.stats.projects_completed }}" data-suffix="+">0</div>
+                <div class="stat-label">Projects Completed</div>
+            </div>
+            <div class="stat-card reveal-scale dashboard-stat-card">
+                <div class="stat-icon"><i class="fas fa-users"></i></div>
+                <div class="stat-number" data-target="{{ about.stats.happy_clients }}" data-suffix="+">0</div>
+                <div class="stat-label">Happy Clients</div>
+            </div>
+            <div class="stat-card reveal-scale dashboard-stat-card">
+                <div class="stat-icon"><i class="fas fa-star"></i></div>
+                <div class="stat-number" data-target="{{ about.stats.github_stars }}" data-suffix="+">0</div>
+                <div class="stat-label">GitHub Stars</div>
+            </div>
+        </div>
+
+        <!-- Additional Dashboard Metrics -->
+        <div class="dashboard-metrics-grid reveal">
+            <div class="metric-card">
+                <div class="metric-header">
+                    <i class="fas fa-trophy"></i>
+                    <span>Top Skills</span>
+                </div>
+                <div class="metric-body">
+                    <div class="metric-item">
+                        <span>Web Development</span>
+                        <span class="metric-value">95%</span>
+                    </div>
+                    <div class="metric-bar">
+                        <div class="metric-fill" style="width: 95%;"></div>
+                    </div>
+                    <div class="metric-item">
+                        <span>SEO</span>
+                        <span class="metric-value">90%</span>
+                    </div>
+                    <div class="metric-bar">
+                        <div class="metric-fill" style="width: 90%;"></div>
+                    </div>
+                    <div class="metric-item">
+                        <span>Software Engineering</span>
+                        <span class="metric-value">92%</span>
+                    </div>
+                    <div class="metric-bar">
+                        <div class="metric-fill" style="width: 92%;"></div>
+                    </div>
+                    <div class="metric-item">
+                        <span>AI Engineering</span>
+                        <span class="metric-value">85%</span>
+                    </div>
+                    <div class="metric-bar">
+                        <div class="metric-fill" style="width: 85%;"></div>
+                    </div>
+                    <div class="metric-item">
+                        <span>ML Engineering</span>
+                        <span class="metric-value">80%</span>
+                    </div>
+                    <div class="metric-bar">
+                        <div class="metric-fill" style="width: 80%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-header">
+                    <i class="fas fa-award"></i>
+                    <span>Achievements</span>
+                </div>
+                <div class="metric-body achievements-body">
+                    <div class="achievement-item reveal">
+                        <i class="fas fa-certificate"></i>
+                        <div>
+                            <h4>AWS Certified</h4>
+                            <p>Solutions Architect</p>
+                        </div>
+                    </div>
+                    <div class="achievement-item reveal">
+                        <i class="fas fa-search"></i>
+                        <div>
+                            <h4>SEO Certified</h4>
+                            <p>Google Digital Garage</p>
+                        </div>
+                    </div>
+                    <div class="achievement-item reveal">
+                        <i class="fas fa-brain"></i>
+                        <div>
+                            <h4>Deep Learning</h4>
+                            <p>Specialization Certified</p>
+                        </div>
+                    </div>
+                    <div class="achievement-item reveal">
+                        <i class="fas fa-laptop-code"></i>
+                        <div>
+                            <h4>Meta Certified</h4>
+                            <p>Full-Stack Developer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-header">
+                    <i class="fas fa-globe"></i>
+                    <span>Impact Stats</span>
+                </div>
+                <div class="metric-body impact-body">
+                    <div class="impact-item">
+                        <div class="impact-number" data-target="200" data-suffix="%">0</div>
+                        <p>Avg. Traffic Increase</p>
+                    </div>
+                    <div class="impact-item">
+                        <div class="impact-number" data-target="50" data-suffix="K+">0</div>
+                        <p>Lines of Code</p>
+                    </div>
+                    <div class="impact-item">
+                        <div class="impact-number" data-target="15" data-suffix="+">0</div>
+                        <p>Technologies Mastered</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ======================================================================== -->
+<!-- CTA SECTION (before contact)                                             -->
+<!-- ======================================================================== -->
+<section class="section cta-section">
+    <div class="container cta-content">
+        <h2 class="reveal">Let's Build Something <span class="highlight">Amazing</span> Together</h2>
+        <p class="reveal">Have a project, collaboration idea, or just want to say hi? I'd love to hear from you.</p>
+        <a href="#contact" class="btn btn-primary btn-lg reveal">Contact Me</a>
+    </div>
+</section>
+
+<!-- ======================================================================== -->
+<!-- SECTION 7: CONTACT US                                                    -->
+<!-- ======================================================================== -->
+<section class="section contact-page" id="contact">
+    <div class="container">
+
+        <div class="section-header reveal">
+            <span class="section-tag">Get In Touch</span>
+            <h2>Let's <span class="highlight">Connect</span></h2>
+            <p class="section-subtitle">Have a project, collaboration idea, or just want to say hi? I'd love to hear
+                from you.</p>
+        </div>
+
+        <div class="contact-layout">
+            <!-- Contact Form -->
+            <div class="contact-form reveal-left">
+                <form method="POST" action="{{ url_for('contact') }}">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" placeholder="John Doe" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Your Email</label>
+                        <input type="email" id="email" name="email" placeholder="john@example.com" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" placeholder="Tell me about your project..."
+                            required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+            </div>
+
+            <!-- Contact Info Cards -->
+            <div class="contact-info-cards reveal-right">
+                <div class="contact-card">
+                    <i class="fas fa-envelope"></i>
+                    <h4>Email</h4>
+                    <a href="mailto:{{ about.email }}">{{ about.email }}</a>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-phone"></i>
+                    <h4>Phone</h4>
+                    <a href="tel:{{ about.phone }}">{{ about.phone }}</a>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h4>Location</h4>
+                    <span>{{ about.location }}</span>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-briefcase"></i>
+                    <h4>Availability</h4>
+                    <span>{{ about.availability }}</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
